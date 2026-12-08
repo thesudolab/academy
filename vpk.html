@@ -810,9 +810,44 @@
     .icon-link svg { transform: scale(0.9); }
     .btn-nav { padding: 7px 11px; font-size: 11.5px; }
   }
+
+/* ===== Apple-style motion layer ===== */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--crimson),var(--gold-bright));z-index:80}
+nav .wrap{transition:height .35s var(--ease)}nav.sc .wrap{height:54px}nav{transition:box-shadow .35s}nav.sc{box-shadow:0 8px 30px -18px rgba(24,22,20,.35)}
+@keyframes heroIn{from{opacity:0;transform:translateY(38px);filter:blur(10px)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(60px) scale(.9)}}
+@keyframes rise{from{opacity:0;transform:translateY(44px) scale(.97)}}
+header.hero .hero-grid>div:first-child>*{animation:heroIn 1.1s var(--ease) backwards;animation-delay:calc(var(--i,0)*130ms + 120ms)}
+header.hero .console-card{animation:cardIn 1.3s var(--ease) .45s backwards;transform:translate3d(0,var(--py,0px),0) perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.hero-grid>div:first-child{transform-origin:50% 0;will-change:transform,opacity}
+.reveal{opacity:1!important;transform:none!important}
+.reveal:not(.in) .anim{opacity:0}
+.reveal.in .anim{animation:rise 1s var(--ease) backwards;animation-delay:calc(var(--i,0)*90ms)}
+.stage{height:320vh;position:relative;z-index:1;background:var(--bg)}
+.stage-pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+.stage-panel{width:calc(72% + 28%*var(--p,0));height:calc(58vh + 42vh*var(--p,0));border-radius:calc(46px*(1 - var(--p,0)));background:radial-gradient(circle at 80% 10%,rgba(217,169,74,.35),transparent 50%),linear-gradient(150deg,#a52a37,#8e2430 55%,#5a121b);display:grid;place-items:center;padding:0 clamp(24px,8vw,120px);position:relative;overflow:hidden;box-shadow:0 50px 90px -40px rgba(142,36,48,.6)}
+.stage-panel::before{content:"VIPIN KUMAR PK · MUSIC DIRECTOR";position:absolute;top:clamp(22px,5vh,44px);left:0;right:0;text-align:center;color:#d9a94a;font-size:12px;font-weight:700;letter-spacing:.32em}
+.stage-panel::after{content:"";position:absolute;left:8%;right:8%;bottom:clamp(22px,5vh,44px);height:3px;background:repeating-linear-gradient(90deg,#d9a94a 0 18px,transparent 18px 26px);opacity:.8}
+.stage-text{margin:0;text-align:center;color:#f6e6bf;font-size:clamp(28px,5.2vw,68px);line-height:1.12;font-weight:700;letter-spacing:-.035em;max-width:1000px}
+.stage-text .w{opacity:var(--o,.16);transition:opacity .15s linear;display:inline-block;margin-right:.26em}
+@media(prefers-reduced-motion:reduce){.stage{height:auto}.stage-pin{height:auto;padding:60px 0}.stage-panel{width:92%;height:auto;padding:90px 7vw;border-radius:30px}.stage-text .w{--o:1!important}header.hero .console-card{transform:none}}
+
+.btn-wa{background:#25D366;color:#fff!important;box-shadow:0 10px 26px -10px rgba(37,211,102,.6)}
+.btn-wa:hover{background:#1ebe5a;transform:translateY(-2px)}
+.btn-wa svg{color:#fff;flex:none}
+@media(max-width:1000px){.btn-nav.btn-wa span{display:none}.btn-nav.btn-wa{padding:9px 11px}}
+.wa-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;z-index:70;box-shadow:0 14px 30px -8px rgba(37,211,102,.7);transition:transform .25s var(--ease)}
+.wa-fab:hover{transform:scale(1.08)}
+.wa-fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:waPing 2.4s ease-out infinite}
+@keyframes waPing{to{transform:scale(1.6);opacity:0}}
+.wa-fab b{position:absolute;right:68px;background:#fff;color:#181614;font-size:13px;font-weight:600;padding:8px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 8px 24px -10px rgba(0,0,0,.3);opacity:0;transform:translateX(8px);pointer-events:none;transition:.25s}
+.wa-fab:hover b{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.wa-fab::before{animation:none}}
 </style>
 </head>
 <body>
+<div id="prog" aria-hidden="true"></div>
 <div class="ambient"></div>
 
 <!-- Cinematic Music Notes Rain Overlay -->
@@ -853,6 +888,7 @@
           </svg>
         </a>
       </div>
+      <a class="btn btn-wa btn-nav" href="https://wa.me/919003182034?text=Hi%20Vipin%2C%20I%20would%20like%20to%20discuss%20music%20direction%20for%20an%20upcoming%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/><path fill="#25D366" d="M8.5 7.5c-.3 0-.7.3-.9.7-.5 1 .1 2.6 1.6 4.2 1.5 1.5 3.1 2.2 4.2 1.7.4-.2.7-.6.7-.9l-1.6-.9-.8.8c-.8-.3-2-1.4-2.4-2.3l.8-.8-.9-1.6z"/></svg><span>WhatsApp</span></a>
       <a class="btn btn-primary btn-nav" href="#contact">Book Score</a>
     </div>
   </div>
@@ -884,6 +920,7 @@
       <div class="hero-actions">
         <a class="btn btn-primary" href="#contact">Request Score / Inquiry</a>
         <a class="btn btn-outline" href="#listen">Audition Showreel</a>
+        <a class="btn btn-wa" href="https://wa.me/919003182034?text=Hi%20Vipin%2C%20I%20would%20like%20to%20discuss%20music%20direction%20for%20an%20upcoming%20project." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/><path fill="#25D366" d="M8.5 7.5c-.3 0-.7.3-.9.7-.5 1 .1 2.6 1.6 4.2 1.5 1.5 3.1 2.2 4.2 1.7.4-.2.7-.6.7-.9l-1.6-.9-.8.8c-.8-.3-2-1.4-2.4-2.3l.8-.8-.9-1.6z"/></svg>Chat on WhatsApp</a>
       </div>
     </div>
 
@@ -906,6 +943,9 @@
     </div>
   </div>
 </header>
+
+<section class="stage" id="stage" aria-label="Philosophy"><div class="stage-pin"><div class="stage-panel"><p class="stage-text" data-words>Music is the first thing an audience feels, and the last thing they forget. Vipin Kumar PK scores the moments between the frames.</p></div></div></section>
+
 
 <!-- Listening Room -->
 <section id="listen" class="shaded">
@@ -1070,6 +1110,11 @@
           </div>
         </a>
 
+        <a class="direct-item" href="https://wa.me/919003182034?text=Hi%20Vipin%2C%20I%20would%20like%20to%20discuss%20music%20direction%20for%20an%20upcoming%20project." target="_blank" rel="noopener">
+          <span style="color:#25D366;display:inline-flex"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/><path fill="#25D366" d="M8.5 7.5c-.3 0-.7.3-.9.7-.5 1 .1 2.6 1.6 4.2 1.5 1.5 3.1 2.2 4.2 1.7.4-.2.7-.6.7-.9l-1.6-.9-.8.8c-.8-.3-2-1.4-2.4-2.3l.8-.8-.9-1.6z"/></svg></span>
+          <div><strong style="display:block;font-size:14px">WhatsApp</strong><span style="font-size:13px;color:var(--muted)">Message Vipin directly</span></div>
+        </a>
+
         <a class="direct-item" href="https://www.imdb.com/title/tt24655620/fullcredits/?ref_=tt_cst_sm" target="_blank" rel="noopener">
           <svg width="42" height="22" viewBox="0 0 64 32" aria-hidden="true">
             <rect width="64" height="32" rx="4" fill="#F5C518"/>
@@ -1136,6 +1181,8 @@
     </form>
   </div>
 </section>
+
+<a class="wa-fab" href="https://wa.me/919003182034?text=Hi%20Vipin%2C%20I%20would%20like%20to%20discuss%20music%20direction%20for%20an%20upcoming%20project." target="_blank" rel="noopener" aria-label="Chat with Vipin on WhatsApp"><b>Chat on WhatsApp</b><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/><path fill="#25D366" d="M8.5 7.5c-.3 0-.7.3-.9.7-.5 1 .1 2.6 1.6 4.2 1.5 1.5 3.1 2.2 4.2 1.7.4-.2.7-.6.7-.9l-1.6-.9-.8.8c-.8-.3-2-1.4-2.4-2.3l.8-.8-.9-1.6z"/></svg></a>
 
 <!-- Floating Now Playing Bar -->
 <div class="np" id="np" role="status">
@@ -1522,6 +1569,51 @@ const observer = new IntersectionObserver(
   { threshold: 0.1 }
 );
 document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+// ===== Apple-style motion engine =====
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  document.querySelectorAll("header.hero .hero-grid>div:first-child>*").forEach((n, i) => n.style.setProperty("--i", i));
+  const sel = ".sec-head>*,.card,.trk,.credit-card,.filters,.direct-item,.reveal.contact-grid>*";
+  document.querySelectorAll(".reveal").forEach(r => r.querySelectorAll(sel).forEach((n, i) => { n.classList.add("anim"); n.style.setProperty("--i", Math.min(i, 8)); }));
+  const words = [];
+  document.querySelectorAll("[data-words]").forEach(p => {
+    p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(" ");
+    words.push(...p.querySelectorAll(".w"));
+  });
+  const prog = document.getElementById("prog"), nav = document.querySelector("nav"),
+        hero = document.querySelector("header.hero"), copy = hero.querySelector(".hero-grid>div:first-child"),
+        card = hero.querySelector(".console-card"), stage = document.getElementById("stage"),
+        panel = stage.querySelector(".stage-panel");
+  let tx = 0, ty = 0, ticking = false;
+  function frame() {
+    ticking = false;
+    const y = scrollY, H = innerHeight;
+    prog.style.transform = `scaleX(${clamp(y / (document.documentElement.scrollHeight - H))})`;
+    nav.classList.toggle("sc", y > 20);
+    if (!reduce) {
+      const t = clamp(y / (hero.offsetHeight * .85));
+      copy.style.transform = `translateY(${-t * 40}px) scale(${1 - t * .07})`;
+      copy.style.opacity = 1 - t * .9;
+      card.style.setProperty("--py", `${-clamp(y / hero.offsetHeight) * 70}px`);
+      const r = stage.getBoundingClientRect(), p = clamp(-r.top / (r.height - H));
+      panel.style.setProperty("--p", clamp(p / .4).toFixed(3));
+      const wp = clamp((p - .12) / .7) * words.length;
+      words.forEach((w, i) => w.style.setProperty("--o", clamp(wp - i + .16, .16, 1).toFixed(2)));
+    }
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); frame();
+  if (!reduce && matchMedia("(hover:hover)").matches) {
+    hero.addEventListener("pointermove", e => {
+      const b = card.getBoundingClientRect();
+      card.style.setProperty("--ry", `${((e.clientX - b.left) / b.width - .5) * 10}deg`);
+      card.style.setProperty("--rx", `${-((e.clientY - b.top) / b.height - .5) * 10}deg`);
+    });
+    hero.addEventListener("pointerleave", () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); });
+  }
+})();
 </script>
 </body>
 </html>
